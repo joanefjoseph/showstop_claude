@@ -207,7 +207,26 @@ const GENERIC_STOPS: readonly TourStop[] = [
   { id: 'generic-london',      city: 'London',      country: 'UK', venue: 'Meridian Hall',        startsAt: '2027-04-03T19:00:00.000Z', saleType: 'GENERAL' },
 ];
 
+/**
+ * The Fugees — 30th Anniversary of The Score. Single on-sale date at Barclays Center, Brooklyn,
+ * Dec 17, 2026 8 PM ET (stored in UTC). Must match fugees/src/data/tour.ts.
+ */
+const FUGEES_SEATING: Seating = {
+  kind: 'MIXED',
+  ticketTypes: [
+    { key: 'floor', section: 'Floor', name: 'Floor', face: 125, fees: 20, capacity: 200 },
+  ],
+  sections: [
+    { section: 'Lower Bowl', level: 'lower', name: 'Lower Bowl', face: 165, fees: 25, rows: ['A', 'B', 'C', 'D'], seatsPerRow: 14 },
+    { section: 'Club',       level: 'club',  name: 'Club',       face: 245, fees: 30, rows: ['A', 'B', 'C'],      seatsPerRow: 12 },
+  ],
+};
+const FUGEES_STOPS: readonly TourStop[] = [
+  { id: 'fugees-brooklyn', city: 'Brooklyn', country: 'US', venue: 'Barclays Center', startsAt: '2026-12-18T01:00:00.000Z', saleType: 'GENERAL' },
+];
+
 const TOURS: readonly Tour[] = [
+  { name: 'FUGEES — 30th Anniversary of The Score', saleType: 'GENERAL', seating: FUGEES_SEATING, stops: FUGEES_STOPS },
   { name: 'NOVA — Afterglow World Tour',        saleType: 'GENERAL', seating: GENERIC_SEATING,   stops: GENERIC_STOPS },
   { name: "BTS WORLD TOUR 'ARIRANG'",           saleType: 'PRESALE', seating: ARENA_SEATING,     stops: BTS_STOPS },
   { name: "EPIK HIGH North America Tour '3.0'", saleType: 'PRESALE', seating: ARENA_SEATING,     stops: EPIK_HIGH_STOPS },

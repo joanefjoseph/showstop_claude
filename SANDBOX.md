@@ -12,7 +12,7 @@ npm run demo:built
 
 Keep the terminal open; Ctrl+C stops all services. The existing restart shortcut starts the built copy on this computer. Start only one instance. Startup seeds fresh inventory.
 
-Customer sites (all started together; see "All six sites" below): Generic tour http://127.0.0.1:4000/#/2a, Weverse/BTS :4001, Epik High :4002, David Jin :4003, KOOM Live :4004, Jay Park :4005.
+Customer sites (all started together; see "All six sites" below): Generic tour http://127.0.0.1:4000/#/2a, Weverse/BTS :4001, Epik High :4002, David Jin :4003, KOOM Live :4004, Jay Park :4005, Fugees :4006.
 
 Operator controls: each site has its own, for example http://127.0.0.1:4001/operator or http://127.0.0.1:4002/operator.
 
@@ -77,6 +77,7 @@ The operating guide is SANDBOX.md in the repository root.
 | 4003 | David Jin | `davidjin` | funnygirl@gmail.com |
 | 4004 | KOOM Live | `koomlive` | fan@example.com |
 | 4005 | Jay Park | `jaypark` | jpark_fan@gmail.com |
+| 4006 | The Fugees | `fugees` | fan@example.com |
 
 Each port has its own `/operator` page (member, decline-payment and hold controls act on that site only). Reset clears orders and inventory for all sites. Every site uses the same live seating diagram on step 2C, driven by the event's inventory and synced to the selected seat option (KOOM Live also supports general admission).
 

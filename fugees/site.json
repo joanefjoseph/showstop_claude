@@ -1,0 +1,11 @@
+{
+  "title": "FUGEES \u2014 30th Anniversary of The Score \u00b7 Brooklyn, Dec 17",
+  "description": "The Fugees live at Barclays Center, Brooklyn on December 17, 2026. One night only.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

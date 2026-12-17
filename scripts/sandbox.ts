@@ -18,6 +18,7 @@ const SITES = [
   { dir: "davidjin", title: "David Jin", port: 4003, defaultEmail: "funnygirl@gmail.com" },
   { dir: "koomlive", title: "KOOM Live", port: 4004, defaultEmail: "fan@example.com" },
   { dir: "jaypark", title: "Jay Park", port: 4005, defaultEmail: "jpark_fan@gmail.com" },
+  { dir: "fugees", title: "Fugees", port: 4006, defaultEmail: "fan@example.com" },
 ];
 // Check ports before resetting SQLite, so a second launch cannot erase a live demo.
 for (const candidate of [3001 + offset, 3002 + offset, 3003 + offset, ...(testing ? [] : SITES.map((s) => s.port))]) {
@@ -51,10 +52,10 @@ const { createTicketVendorApi } =
 const { createApp } = await import("../fanclub-ticketing-bridge/src/app.ts");
 const db = openDb();
 seedDatabase(db);
-// Sales-demo dates are relative to launch; checked-in reference fixtures stay deterministic.
+// Sales-demo dates are relative to launch (the Fugees' real Dec 17 date stays fixed); checked-in reference fixtures stay deterministic.
 function futureDates() {
   const events = db
-    .prepare("SELECT event_id FROM events ORDER BY event_id")
+    .prepare("SELECT event_id FROM events WHERE event_id NOT LIKE 'fugees-%' ORDER BY event_id")
     .all() as { event_id: string }[];
   for (const [i, event] of events.entries())
     db.prepare("UPDATE events SET starts_at = ? WHERE event_id = ?").run(
@@ -326,7 +327,7 @@ try {
   );
 } catch (error) {
   console.error(
-    "Sandbox could not start. Check that ports 3001–3003 and 4000–4005 are free.",
+    "Sandbox could not start. Check that ports 3001–3003 and 4000–4006 are free.",
     error,
   );
   await shutdown(1);
